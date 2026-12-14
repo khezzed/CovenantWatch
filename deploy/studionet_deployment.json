@@ -1,0 +1,67 @@
+{
+  "contract_name": "CovenantWatch",
+  "network": "GenLayer StudioNet",
+  "rpc": "https://studio.genlayer.com/api",
+  "contract_address": "0xC7Ab11aD3614ca427014319b9769ef525797Ac05",
+  "deployer": "0xDdfC27CdE19067bB9B65419EDAc016faCe9F6d34",
+  "deployed_at": "2026-12-14T16:20:45.706196+00:00",
+  "transactions": {
+    "deploy": "0x4f0ff5f6fc229f2ccb9f6b4546dd5b0120e7d8307989a5cc8f10b1e7ec9ba011",
+    "register_facility": "0x3da80beac6f8bbd17cbff3e70da128c5f7fa320cc6230f2a535ccb472fbb7daa",
+    "subscribe_bondholder": "0x3b37ae5db3f4d97f51a769c3c1e9cae1b67bea871e972d071e7c6fcb6d94a8a0",
+    "file_breach_notice": "0x1501bc480947c11b1b315dfbd3da8acdcbedf24cb8806f890c76cc8a7d27ce79",
+    "adjudicate_breach": "0xfcab50f18a5530cb49c4fec1de4102ab5d4395d50be1e8674f2b1b8c9c3679d2"
+  },
+  "final_state": {
+    "facility_1": {
+      "breach_count": 0,
+      "collateral_pool": 50250,
+      "covenants": [
+        {
+          "clause": "Maintain minimum liquid reserve ratio >= 100% of outstanding principal.",
+          "id": "COV-01",
+          "type": "AFFIRMATIVE"
+        },
+        {
+          "clause": "No unannounced collateral rehypothecation or senior lien encumbrance.",
+          "id": "COV-02",
+          "type": "NEGATIVE"
+        }
+      ],
+      "cure_count": 0,
+      "cure_deadline_epoch": 0,
+      "disclosure_url": "https://www.rfc-editor.org/rfc/rfc2119.txt",
+      "facility_code": "MTT-2026-A",
+      "facility_id": 1,
+      "issuer": "0xDdfC27CdE19067bB9B65419EDAc016faCe9F6d34",
+      "issuer_name": "Meridian Treasury Trust",
+      "last_digest": "7fb6ed88527304c4bfb49d528ce850a7cf45534543baf840cd2911e54829f8ed",
+      "last_verdict": "UNVERIFIABLE_SOURCE",
+      "principal_units": 10000,
+      "reserve_floor_bps": 10000,
+      "status": "PERFORMING",
+      "subscribed_units": 4000
+    },
+    "notice_1": {
+      "allegation_summary": "Alleged reserve ratio shortfall below 100% floor in public filing.",
+      "challenge_bond": 250,
+      "covenant_id": "COV-01",
+      "evidence_url": "https://www.rfc-editor.org/rfc/rfc2119.txt",
+      "facility_id": 1,
+      "filer": "0xDdfC27CdE19067bB9B65419EDAc016faCe9F6d34",
+      "notice_id": 1,
+      "payout_amount": 0,
+      "quote": "",
+      "slice_digest": "7fb6ed88527304c4bfb49d528ce850a7cf45534543baf840cd2911e54829f8ed",
+      "status": "ADJUDICATED",
+      "verdict": "UNVERIFIABLE_SOURCE"
+    },
+    "protocol_stats": {
+      "current_epoch": 2,
+      "facility_count": 1,
+      "notice_count": 1,
+      "total_collateral_locked": 50250,
+      "total_recoveries_claimed": 0
+    }
+  }
+}

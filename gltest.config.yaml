@@ -1,0 +1,7 @@
+networks:
+  default: studionet
+  studionet:
+    rpc_url: https://studio.genlayer.com/api
+paths:
+  contracts: contracts
+  artifacts: .gltest_artifacts
