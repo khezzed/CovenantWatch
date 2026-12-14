@@ -1,50 +1,68 @@
-# CovenantWatch — Autonomous Bond & DeFi Debt Covenant Adjudicator
+# CovenantWatch — Autonomous Bond & DeFi Debt Covenant Trustee Escrow
 
-**CovenantWatch** is a GenLayer Intelligent Contract that automates ongoing credit covenant monitoring, cure-window enforcement, and pro-rata bondholder recovery for on-chain debt facilities and tokenized credit pools.
+**CovenantWatch** is a GenLayer Intelligent Contract (`# v0.4.0`) that enforces affirmative and negative debt covenants with real native GEN collateral escrow (`@gl.public.write.payable`), timestamp-enforced cure windows, prompt-injection-isolated web + LLM consensus adjudication, pro-rata bondholder recovery snapshots, and Checks-Effects-Interactions pull withdrawals (`claim_payout()` via `gl.chain.Account(caller).emit_transfer(...)`).
 
-Instead of relying on centralized trustees or opaque off-chain agents to determine whether a borrower violated an affirmative or negative covenant, CovenantWatch fetches live public filings/disclosures via `gl.nondet.web.get`, runs prompt-injection-hardened LLM consensus adjudication via `gl.vm.run_nondet`, enforces deterministic cure windows, and settles pro-rata recoveries directly from collateral pools.
-
-## Live GenLayer StudioNet Deployment
+## Live GenLayer StudioNet Proof
 
 - **Network:** GenLayer StudioNet (`https://studio.genlayer.com/api`)
-- **Contract Address:** [`0xC7Ab11aD3614ca427014319b9769ef525797Ac05`](https://explorer-studio.genlayer.com/address/0xC7Ab11aD3614ca427014319b9769ef525797Ac05)
-- **Deployer:** `0xDdfC27CdE19067bB9B65419EDAc016faCe9F6d34`
-- **Verified Transactions:**
-  - Deploy: `0x4f0ff5f6fc229f2ccb9f6b4546dd5b0120e7d8307989a5cc8f10b1e7ec9ba011`
-  - `register_facility`: `0x3da80beac6f8bbd17cbff3e70da128c5f7fa320cc6230f2a535ccb472fbb7daa`
-  - `subscribe_bondholder`: `0x3b37ae5db3f4d97f51a769c3c1e9cae1b67bea871e972d071e7c6fcb6d94a8a0`
-  - `file_breach_notice`: `0x1501bc480947c11b1b315dfbd3da8acdcbedf24cb8806f890c76cc8a7d27ce79`
-  - `adjudicate_breach` (live web + LLM consensus): `0xfcab50f18a5530cb49c4fec1de4102ab5d4395d50be1e8674f2b1b8c9c3679d2`
+- **Contract Address:** [`0xb316A84EA08F3E4ABE8C93FDc9c5e1FDb4E08e00`](https://explorer-studio.genlayer.com/address/0xb316A84EA08F3E4ABE8C93FDc9c5e1FDb4E08e00)
+- **Live Escrow Conservation Proof:**
+  - `total_deposited_wei`: `204,000` (`100,000` + `100,000` collateral + `4,000` challenge bonds)
+  - `locked_wei`: `95,000` | `claimable_pool_wei`: `12,000` | `withdrawn_wei`: `97,000`
+  - `live_eth_getBalance_wei`: **`107,000`** == `net_liabilities_wei` (`107,000`) — `conservation_ok: true`, `balance_matches_liabilities: true`
+- **Verified Live StudioNet Scenarios (13/13 FINALIZED, SUCCESS, unanimous validator agreement):**
+  1. **Facility #1 (`MTT-2026-A`) — Technical Breach → Cure Window → Challenger Payout → Verified Cure:**
+     - `adjudicate_breach(1)` (`0x0435458a1ed51995269c1c51e2674997a6dce3ca66de9375b28b179ed26ef1fb`) → `TECHNICAL_BREACH` (5% penalty + bond = `7,000 wei` credited to challenger; status → `CURE_WINDOW`)
+     - `claim_payout()` (`0x74053f2eafccdff0018065144e33051f055fbf76b821e38d2f9304bc61223ede`) → `7,000 wei` native GEN withdrawn via `emit_transfer`
+     - `submit_cure_proof(1, ...)` (`0x19340500eaed63d7acf36842a1324b62119905a37e429ca9e9629c1d1f7ce354`) → `CURE_VERIFIED` (restored to `PERFORMING`)
+  2. **Facility #2 (`SCV-2026-B`) — Material Default → Accelerated Default → Pro-Rata Recovery:**
+     - `adjudicate_breach(2)` (`0x88ff865810e143583d392e2abdec2cdfbc6474fd370b372ed7041bfccb9430dc`) → `MATERIAL_DEFAULT` (`10%` whistleblower bounty; `90,000 wei` recovery pool snapshot frozen)
+     - `claim_recovery(2)` (`0x6a6448050d3babe2063e264003bebef69a5f4e31cbf65ac7194ad7f1d3255fa5`) → `90,000 wei` allocated to bondholder
+     - `claim_payout()` (`0x40e14b4c6505387f002ea1784210de6b6b3dc5d5d47bd685f408d45927fda6cb`) → `90,000 wei` native GEN withdrawn via `emit_transfer`
 
-Full deployment proof is stored in [`deploy/studionet_deployment.json`](deploy/studionet_deployment.json).
+Full transaction hashes, verbatim quotes, and validator vote maps are recorded in [`deploy/studionet_deployment.json`](deploy/studionet_deployment.json).
 
-## Architecture & State Machine
+## State Machine & Security Model
 
 ```
-PERFORMING ──(TECHNICAL_BREACH)──▶ CURE_WINDOW ──(submit_cure_proof)──▶ PERFORMING
-     │                                  │
-     │ (MATERIAL_DEFAULT)               │ (cure deadline expires / escalate_default)
-     ▼                                  ▼
-           ACCELERATED_DEFAULT ──▶ claim_recovery (pro-rata bondholder payout)
+PERFORMING ──(TECHNICAL_BREACH)──▶ CURE_WINDOW ──(submit_cure_proof <= deadline)──▶ PERFORMING
+     │                                  │                                                │
+     │ (MATERIAL_DEFAULT)               │ (escalate_default > deadline OR CURE_FAILED)   │ (redeem_facility)
+     ▼                                  ▼                                                ▼
+           ACCELERATED_DEFAULT ──▶ claim_recovery ──▶ claim_payout()                 REDEEMED
 ```
 
-### Core Methods
-- `register_facility(...)` — Registers a debt facility with collateral pool, reserve floor (bps), disclosure URL, and JSON-encoded affirmative/negative covenant clauses.
-- `subscribe_bondholder(facility_id, units)` — Records bondholder principal participation up to facility cap.
-- `file_breach_notice(facility_id, covenant_id, evidence_url, allegation_summary, challenge_bond)` — Opens a bonded breach challenge against a specific covenant.
-- `adjudicate_breach(notice_id)` — Fetches the live evidence URL, extracts a keyword-targeted SHA-256-hashed slice, and reaches multi-validator LLM consensus across 4 verdicts: `COMPLIANT`, `TECHNICAL_BREACH`, `MATERIAL_DEFAULT`, `UNVERIFIABLE_SOURCE`.
-- `submit_cure_proof(facility_id, cure_url)` — Allows an issuer in `CURE_WINDOW` to prove remediation via live web + LLM consensus before the deadline.
-- `escalate_default(facility_id)` / `claim_recovery(facility_id)` — Triggers acceleration if an uncured breach expires and distributes pro-rata collateral recovery to bondholders.
+### Security Hardening
+- **Host Allowlist Enforcement:** Every facility pins `allowed_hosts_json` from an approved set (`sec.gov`, `raw.githubusercontent.com`, `gist.githubusercontent.com`, `arweave.net`, `ipfs.io`), blocking spoofed evidence servers.
+- **Strict Verbatim-Quote Grounding:** Positive breach/cure verdicts require an exact verbatim substring (`>= 15` chars) verified in both leader and validator fetched text; hallucinated quotes automatically downgrade to `UNVERIFIABLE_SOURCE` (refunding the bond cleanly).
+- **Transient HTTP Safety:** Upstream HTTP `429`/`5xx` outages revert with `[TRANSIENT]` so honest notices remain retryable instead of forfeiting bonds.
+- **Terminal-State Guard:** Pending notices adjudicated after another notice triggers `ACCELERATED_DEFAULT` cleanly refund their bond without corrupting terminal facility state.
+- **Native GEN Conservation Invariant:** Every state mutation asserts `total_deposited_wei == locked_wei + claimable_pool_wei + withdrawn_wei`.
 
-## Local Testing & Verification
+### Public Methods (9 write, 4 view)
+- `register_facility(issuer_name, facility_code, principal_units, reserve_floor_bps, cure_window_seconds, disclosure_url, allowed_hosts_json, covenants_json)` *(payable)*
+- `subscribe_bondholder(facility_id, units)`
+- `file_breach_notice(facility_id, covenant_id, evidence_url, allegation_summary)` *(payable)*
+- `adjudicate_breach(notice_id)`
+- `submit_cure_proof(facility_id, cure_url, cure_notes)`
+- `escalate_default(facility_id)`
+- `redeem_facility(facility_id)`
+- `claim_recovery(facility_id)`
+- `claim_payout()`
+- Views: `get_facility(facility_id)`, `get_notice(notice_id)`, `get_claimable(account_hex)`, `get_accounting()`
+
+## Local Setup & Testing
 
 ```bash
-# Validate contract for GenVM v0.4.0
-genvm-lint check contracts/covenant_watch.py
+pip install -r requirements.txt
 
-# Run deterministic unit test suite (6/6 passing)
+# Run full contract-level test suite (5/5 passing: lifecycle, cure expiry, pro-rata recovery, security guards)
 pytest tests/ -q
 
-# Deploy & run live end-to-end demo on GenLayer StudioNet
+# Validate GenVM v0.4.0 contract load & method table
+# (Note: older genvm-lint AST rules warn on @gl.storage.allow while v0.4.0 runtime validation passes)
+genvm-lint check contracts/covenant_watch.py
+
+# Re-run live StudioNet multi-scenario proof
 python scripts/deploy_and_demo_studionet.py
 ```

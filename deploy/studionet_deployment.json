@@ -1,67 +1,300 @@
 {
   "contract_name": "CovenantWatch",
   "network": "GenLayer StudioNet",
-  "rpc": "https://studio.genlayer.com/api",
-  "contract_address": "0xC7Ab11aD3614ca427014319b9769ef525797Ac05",
-  "deployer": "0xDdfC27CdE19067bB9B65419EDAc016faCe9F6d34",
-  "deployed_at": "2026-12-14T16:20:45.706196+00:00",
-  "transactions": {
-    "deploy": "0x4f0ff5f6fc229f2ccb9f6b4546dd5b0120e7d8307989a5cc8f10b1e7ec9ba011",
-    "register_facility": "0x3da80beac6f8bbd17cbff3e70da128c5f7fa320cc6230f2a535ccb472fbb7daa",
-    "subscribe_bondholder": "0x3b37ae5db3f4d97f51a769c3c1e9cae1b67bea871e972d071e7c6fcb6d94a8a0",
-    "file_breach_notice": "0x1501bc480947c11b1b315dfbd3da8acdcbedf24cb8806f890c76cc8a7d27ce79",
-    "adjudicate_breach": "0xfcab50f18a5530cb49c4fec1de4102ab5d4395d50be1e8674f2b1b8c9c3679d2"
+  "rpc_url": "https://studio.genlayer.com/api",
+  "explorer_url": "https://explorer-studio.genlayer.com/address/0xb316A84EA08F3E4ABE8C93FDc9c5e1FDb4E08e00",
+  "contract_address": "0xb316A84EA08F3E4ABE8C93FDc9c5e1FDb4E08e00",
+  "fixture_commit": "f2f66fdf842c4f1397ef9b3f178d84d44a4a7bab",
+  "actors": {
+    "issuer": "0x54799C98312b0be4609BE0cea57Ec39a26282Df2",
+    "bondholder": "0x35231d9A000bb6AEe3A5934A06f77fc11081fD18",
+    "challenger": "0x73771DB09319a12103b8C7114A1aD8c6A6F5C276"
   },
+  "deployed_at": "2026-12-14T17:25:28.755955+00:00",
+  "transactions": [
+    {
+      "label": "deploy CovenantWatch",
+      "tx_hash": "0xbb32c2ee573fd981fbd85ba97132f6f3fb29e3a1bd093331af8975c7a0b5ece0",
+      "status": "FINALIZED",
+      "execution_result": "SUCCESS",
+      "votes": {
+        "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+        "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+        "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+        "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
+        "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+      }
+    },
+    {
+      "label": "register_facility #1 (MTT-2026-A)",
+      "tx_hash": "0x07293ad1817752a2240e711d641b5c16d850e73ceed52b64d5479361e7f33533",
+      "status": "FINALIZED",
+      "execution_result": "SUCCESS",
+      "votes": {
+        "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+        "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+        "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+        "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
+        "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+      }
+    },
+    {
+      "label": "subscribe_bondholder #1",
+      "tx_hash": "0xd9e0c866a32e21a5fc009f17afb8061638d3f8412fa033cd8818ac96678f9440",
+      "status": "FINALIZED",
+      "execution_result": "SUCCESS",
+      "votes": {
+        "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+        "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+        "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+        "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+        "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+      }
+    },
+    {
+      "label": "file_breach_notice #1 (technical breach)",
+      "tx_hash": "0xf36ed8bd32a1764598a60d11297080dea72a8eac6d3fdae41920e7a6ee6b35c7",
+      "status": "FINALIZED",
+      "execution_result": "SUCCESS",
+      "votes": {
+        "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "idle",
+        "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+        "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+        "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+        "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+      }
+    },
+    {
+      "label": "adjudicate_breach #1 (live LLM -> TECHNICAL_BREACH)",
+      "tx_hash": "0x0435458a1ed51995269c1c51e2674997a6dce3ca66de9375b28b179ed26ef1fb",
+      "status": "FINALIZED",
+      "execution_result": "SUCCESS",
+      "votes": {
+        "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+        "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+        "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+        "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+        "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle"
+      }
+    },
+    {
+      "label": "claim_payout (challenger penalty + bond)",
+      "tx_hash": "0x74053f2eafccdff0018065144e33051f055fbf76b821e38d2f9304bc61223ede",
+      "status": "FINALIZED",
+      "execution_result": "SUCCESS",
+      "votes": {
+        "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+        "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+        "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+        "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+        "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+      }
+    },
+    {
+      "label": "submit_cure_proof #1 (live LLM -> CURE_VERIFIED)",
+      "tx_hash": "0x19340500eaed63d7acf36842a1324b62119905a37e429ca9e9629c1d1f7ce354",
+      "status": "FINALIZED",
+      "execution_result": "SUCCESS",
+      "votes": {
+        "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+        "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+        "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+        "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle",
+        "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+      }
+    },
+    {
+      "label": "register_facility #2 (SCV-2026-B)",
+      "tx_hash": "0x06b76a9fc912e093481d05d6fe5cf91d64ed84058b2d8da5ac9a68fa3cac7156",
+      "status": "FINALIZED",
+      "execution_result": "SUCCESS",
+      "votes": {
+        "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+        "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+        "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+        "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+        "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
+      }
+    },
+    {
+      "label": "subscribe_bondholder #2",
+      "tx_hash": "0x4d1541a61bdd369fc7cddb8b3f80ed9f266685e5288ad52ed7a0e3cd88f4dbdc",
+      "status": "FINALIZED",
+      "execution_result": "SUCCESS",
+      "votes": {
+        "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+        "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+        "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+        "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "idle",
+        "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+      }
+    },
+    {
+      "label": "file_breach_notice #2 (material default)",
+      "tx_hash": "0xcbaad39d25739fbefdf7b47d542d491a84ecebbbbdd543f55de80bc34e03d579",
+      "status": "FINALIZED",
+      "execution_result": "SUCCESS",
+      "votes": {
+        "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+        "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+        "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+        "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+        "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
+      }
+    },
+    {
+      "label": "adjudicate_breach #2 (live LLM -> MATERIAL_DEFAULT)",
+      "tx_hash": "0x88ff865810e143583d392e2abdec2cdfbc6474fd370b372ed7041bfccb9430dc",
+      "status": "FINALIZED",
+      "execution_result": "SUCCESS",
+      "votes": {
+        "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+        "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+        "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+        "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+        "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+      }
+    },
+    {
+      "label": "claim_recovery #2 (pro-rata allocation)",
+      "tx_hash": "0x6a6448050d3babe2063e264003bebef69a5f4e31cbf65ac7194ad7f1d3255fa5",
+      "status": "FINALIZED",
+      "execution_result": "SUCCESS",
+      "votes": {
+        "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+        "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+        "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+        "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+        "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+      }
+    },
+    {
+      "label": "claim_payout (bondholder recovery emit_transfer)",
+      "tx_hash": "0x40e14b4c6505387f002ea1784210de6b6b3dc5d5d47bd685f408d45927fda6cb",
+      "status": "FINALIZED",
+      "execution_result": "SUCCESS",
+      "votes": {
+        "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+        "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+        "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+        "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+        "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle"
+      }
+    }
+  ],
   "final_state": {
     "facility_1": {
-      "breach_count": 0,
-      "collateral_pool": 50250,
+      "allowed_hosts": [
+        "raw.githubusercontent.com",
+        "sec.gov"
+      ],
+      "breach_count": 1,
+      "collateral_pool_wei": 95000,
       "covenants": [
         {
-          "clause": "Maintain minimum liquid reserve ratio >= 100% of outstanding principal.",
+          "clause": "Maintain liquid reserve ratio >= 100% of outstanding principal.",
           "id": "COV-01",
           "type": "AFFIRMATIVE"
         },
         {
-          "clause": "No unannounced collateral rehypothecation or senior lien encumbrance.",
+          "clause": "No unauthorized collateral rehypothecation or senior lien encumbrance.",
+          "id": "COV-02",
+          "type": "NEGATIVE"
+        }
+      ],
+      "cure_count": 1,
+      "cure_deadline_ts": 0,
+      "cure_window_seconds": 7200,
+      "disclosure_url": "https://raw.githubusercontent.com/khezzed/CovenantWatch/f2f66fdf842c4f1397ef9b3f178d84d44a4a7bab/fixtures/mtt_compliant_filing.txt",
+      "facility_code": "MTT-2026-A",
+      "facility_id": 1,
+      "issuer": "0x54799C98312b0be4609BE0cea57Ec39a26282Df2",
+      "issuer_name": "Meridian Treasury Trust",
+      "last_digest": "d1b633101e3df8039661735148f33e6056909048660f2f5e923a3a19237ae60b",
+      "last_verdict": "CURE_VERIFIED",
+      "pending_notices": 0,
+      "principal_units": 10000,
+      "recovery_pool_snapshot_wei": 0,
+      "reserve_floor_bps": 10000,
+      "status": "PERFORMING",
+      "subscribed_units": 10000
+    },
+    "facility_2": {
+      "allowed_hosts": [
+        "raw.githubusercontent.com",
+        "sec.gov"
+      ],
+      "breach_count": 1,
+      "collateral_pool_wei": 0,
+      "covenants": [
+        {
+          "clause": "Maintain liquid reserve ratio >= 100% of outstanding principal.",
+          "id": "COV-01",
+          "type": "AFFIRMATIVE"
+        },
+        {
+          "clause": "No unauthorized collateral rehypothecation or senior lien encumbrance.",
           "id": "COV-02",
           "type": "NEGATIVE"
         }
       ],
       "cure_count": 0,
-      "cure_deadline_epoch": 0,
-      "disclosure_url": "https://www.rfc-editor.org/rfc/rfc2119.txt",
-      "facility_code": "MTT-2026-A",
-      "facility_id": 1,
-      "issuer": "0xDdfC27CdE19067bB9B65419EDAc016faCe9F6d34",
-      "issuer_name": "Meridian Treasury Trust",
-      "last_digest": "7fb6ed88527304c4bfb49d528ce850a7cf45534543baf840cd2911e54829f8ed",
-      "last_verdict": "UNVERIFIABLE_SOURCE",
+      "cure_deadline_ts": 0,
+      "cure_window_seconds": 7200,
+      "disclosure_url": "https://raw.githubusercontent.com/khezzed/CovenantWatch/f2f66fdf842c4f1397ef9b3f178d84d44a4a7bab/fixtures/mtt_compliant_filing.txt",
+      "facility_code": "SCV-2026-B",
+      "facility_id": 2,
+      "issuer": "0x54799C98312b0be4609BE0cea57Ec39a26282Df2",
+      "issuer_name": "Solstice Credit Vehicle",
+      "last_digest": "5d0a6d8b0cbb79dcf28ed69e1b6ff11bbb283a14e00a9b85fc3c64c50daa8a0e",
+      "last_verdict": "MATERIAL_DEFAULT",
+      "pending_notices": 0,
       "principal_units": 10000,
+      "recovery_pool_snapshot_wei": 90000,
       "reserve_floor_bps": 10000,
-      "status": "PERFORMING",
-      "subscribed_units": 4000
+      "status": "ACCELERATED_DEFAULT",
+      "subscribed_units": 10000
     },
     "notice_1": {
-      "allegation_summary": "Alleged reserve ratio shortfall below 100% floor in public filing.",
-      "challenge_bond": 250,
+      "allegation_summary": "Temporary liquid reserve ratio shortfall to 96.4% below 100.0% floor.",
+      "challenge_bond_wei": 2000,
       "covenant_id": "COV-01",
-      "evidence_url": "https://www.rfc-editor.org/rfc/rfc2119.txt",
+      "evidence_url": "https://raw.githubusercontent.com/khezzed/CovenantWatch/f2f66fdf842c4f1397ef9b3f178d84d44a4a7bab/fixtures/mtt_technical_breach.txt",
       "facility_id": 1,
-      "filer": "0xDdfC27CdE19067bB9B65419EDAc016faCe9F6d34",
+      "filer": "0x73771DB09319a12103b8C7114A1aD8c6A6F5C276",
       "notice_id": 1,
-      "payout_amount": 0,
-      "quote": "",
-      "slice_digest": "7fb6ed88527304c4bfb49d528ce850a7cf45534543baf840cd2911e54829f8ed",
+      "payout_wei": 7000,
+      "quote": "Verified Liquid Reserve Ratio stood at 96.4% against the contractual 100.0% minimum floor under Covenant COV-01.",
+      "slice_digest": "bd4ec9c1d4e00c5986c63bd4d04a2a9b6aa8cbd87b6288835cd7cb712b9418de",
       "status": "ADJUDICATED",
-      "verdict": "UNVERIFIABLE_SOURCE"
+      "verdict": "TECHNICAL_BREACH"
     },
-    "protocol_stats": {
-      "current_epoch": 2,
-      "facility_count": 1,
-      "notice_count": 1,
-      "total_collateral_locked": 50250,
-      "total_recoveries_claimed": 0
+    "notice_2": {
+      "allegation_summary": "Missed senior coupon payment and unauthorized senior lien encumbrance.",
+      "challenge_bond_wei": 2000,
+      "covenant_id": "COV-02",
+      "evidence_url": "https://raw.githubusercontent.com/khezzed/CovenantWatch/f2f66fdf842c4f1397ef9b3f178d84d44a4a7bab/fixtures/scv_material_default.txt",
+      "facility_id": 2,
+      "filer": "0x73771DB09319a12103b8C7114A1aD8c6A6F5C276",
+      "notice_id": 2,
+      "payout_wei": 12000,
+      "quote": "disclosed an unauthorized senior lien encumbrance on pledged vault collateral in violation of Negative Covenant COV-02.",
+      "slice_digest": "5d0a6d8b0cbb79dcf28ed69e1b6ff11bbb283a14e00a9b85fc3c64c50daa8a0e",
+      "status": "ADJUDICATED",
+      "verdict": "MATERIAL_DEFAULT"
+    },
+    "accounting": {
+      "claimable_pool_wei": 12000,
+      "conservation_ok": true,
+      "facility_count": 2,
+      "locked_wei": 95000,
+      "net_liabilities_wei": 107000,
+      "notice_count": 2,
+      "total_deposited_wei": 204000,
+      "total_recoveries_allocated_wei": 90000,
+      "withdrawn_wei": 97000,
+      "live_eth_getBalance_wei": 107000,
+      "balance_matches_liabilities": true
     }
   }
 }
