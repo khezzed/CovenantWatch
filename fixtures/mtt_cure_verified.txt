@@ -1,0 +1,8 @@
+MERIDIAN TREASURY TRUST — CURE ATTESTATION FILING (FACILITY MTT-2026-A)
+Filing Date: 2026-12-12
+Auditor: Independent Reserve Attestation Desk
+
+Section 1: Remediation & Covenant COV-01 Compliance Restoration
+Meridian Treasury Trust completed T-bill settlement and injected additional cash collateral into the segregated reserve vault for Facility MTT-2026-A.
+Independent audit confirms the Liquid Reserve Ratio has been restored to 104.2%, exceeding the contractual 100.0% minimum floor under Covenant COV-01.
+All affirmative and negative covenants are fully compliant as of December 12, 2026.

@@ -1,0 +1,8 @@
+MERIDIAN TREASURY TRUST — PUBLIC COVENANT DISCLOSURE (FACILITY MTT-2026-A)
+Filing Date: 2026-12-10
+Auditor: Independent Reserve Attestation Desk
+
+Section 1: Liquid Reserve Ratio Covenant (COV-01)
+As of the close of business on December 10, 2026, Meridian Treasury Trust (Facility MTT-2026-A) experienced a temporary settlement timing shortfall during T-bill rollover.
+Verified Liquid Reserve Ratio stood at 96.4% against the contractual 100.0% minimum floor under Covenant COV-01.
+Management confirms this is a curable technical reporting and liquidity timing breach; no principal or interest payments have been missed, and full collateral restoration is scheduled within 72 hours.
